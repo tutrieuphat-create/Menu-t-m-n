@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mochi & Boba - Tiệm Trà Sữa & Bánh Ngọt Cute</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font chữ tròn trịa dễ thương từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome cho các icon bổ trợ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'Nunito', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFD6E0',
+                            pinkDark: '#FF8FA3',
+                            pinkDeep: '#FF5C8A',
+                            cream: '#FFF9F2',
+                            creamDark: '#FDEEE0',
+                            mint: '#C8F7DC',
+                            mintDark: '#7AE582',
+                            lavender: '#E2D1F9',
+                            choco: '#5C4033',
+                            chocoLight: '#8D6E63',
+                        }
+                    },
+                    boxShadow: {
+                        'cute': '0 10px 25px -5px rgba(255, 143, 163, 0.25), 0 8px 10px -6px rgba(255, 143, 163, 0.1)',
+                        'cute-hover': '0 20px 30px -10px rgba(255, 92, 138, 0.35)',
+                        'pill': '0 4px 14px 0 rgba(255, 143, 163, 0.39)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar dễ thương */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB3C6;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF8FA3;
+        }
+
+        /* Hiệu ứng trôi nổi nhẹ nhàng cho các sticker nền */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 5s ease-in-out 1.5s infinite;
+        }
+
+        /* Hiệu ứng nảy khi bấm nút thêm vào giỏ */
+        @keyframes jellyBounce {
+            0% { transform: scale(1, 1); }
+            30% { transform: scale(1.18, 0.85); }
+            50% { transform: scale(0.9, 1.1); }
+            70% { transform: scale(1.05, 0.95); }
+            100% { transform: scale(1, 1); }
+        }
+        .animate-jelly {
+            animation: jellyBounce 0.45s ease;
+        }
+
+        /* Hiệu ứng xuất hiện card mượt mà */
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card-animate {
+            animation: cardPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Ẩn thanh cuộn ngang của danh mục trên mobile nhưng vẫn vuốt được */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Họa tiết chấm bi nền siêu nhẹ */
+        .bg-polka {
+            background-color: #FFF9F2;
+            background-image: radial-gradient(#FFD6E0 1.5px, transparent 1.5px), radial-gradient(#C8F7DC 1.5px, #FFF9F2 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-polka text-pastel-choco min-h-screen flex flex-col selection:bg-pastel-pink selection:text-pastel-choco">
+
+    <!-- Các họa tiết trang trí trôi nổi ở nền -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+        <div class="absolute top-24 left-6 text-4xl animate-float">🧋</div>
+        <div class="absolute top-48 right-10 text-4xl animate-float-delayed">🍓</div>
+        <div class="absolute bottom-32 left-12 text-4xl animate-float-delayed">🧁</div>
+        <div class="absolute bottom-20 right-8 text-4xl animate-float">🧸</div>
+    </div>
+
+    <!-- HEADER DỄ THƯƠNG -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b-2 border-pastel-pink/50 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo & Tên Tiệm -->
+                <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-pastel-pink to-pastel-pinkDark flex items-center justify-center shadow-pill group-hover:scale-105 transition-transform">
+                        <span class="text-2xl sm:text-3xl">🧸</span>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-black text-lg sm:text-xl text-pastel-choco tracking-tight leading-none flex items-center gap-1.5">
+                            <span>Mochi & Boba</span>
+                            <span class="text-pastel-pinkDeep text-sm">♥</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs font-bold text-pastel-chocoLight mt-0.5">Tiệm trà sữa & bánh ngọt pastel</p>
+                    </div>
+                </a>
+
+                <!-- Thanh tìm kiếm & Nút giỏ hàng & Đăng nhập -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 sm:flex-initial justify-end">
+                    <!-- Ô tìm kiếm -->
+                    <div class="relative flex-1 sm:w-56 md:w-64 max-w-xs">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-pastel-pinkDark text-sm"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Tìm trà sữa, bánh ngọt..." 
+                            class="w-full pl-9 pr-8 py-2 rounded-full bg-pastel-cream border-2 border-pastel-pink/60 focus:border-pastel-pinkDeep focus:bg-white focus:outline-none text-sm font-semibold text-pastel-choco placeholder-pastel-chocoLight/60 transition-all"
+                        >
+                        <button 
+                            type="button"
+                            id="clearSearchBtn"
+                            onclick="clearSearch()"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-pastel-chocoLight hover:text-pastel-pinkDeep text-xs cursor-pointer"
+                            aria-label="Xóa tìm kiếm"
+                        >
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                    <!-- Nút Mã QR vào trang web -->
+                    <button 
+                        onclick="openQrModal()"
+                        class="flex items-center gap-1.5 bg-pastel-mint/70 hover:bg-pastel-mintDark text-pastel-choco border-2 border-pastel-mintDark font-extrabold px-3.5 py-2 rounded-full text-sm transition-all active:scale-95 cursor-pointer shadow-xs"
+                        title="Quét mã QR để vào menu"
+                    >
+                        <i class="fa-solid fa-qrcode text-emerald-700"></i>
+                        <span class="hidden md:inline">Mã QR</span>
+                    </button>
+
+                    <!-- Nút Giỏ Hàng -->
+                    <button 
+                        onclick="toggleCart(true)"
+                        id="cartHeaderBtn"
+                        class="relative flex items-center gap-2.5 bg-gradient-to-r from-pastel-pinkDark to-pastel-pinkDeep hover:from-pastel-pinkDeep hover:to-pastel-pinkDark text-white font-bold px-4 py-2.5 rounded-full shadow-pill hover:shadow-cute-hover transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-basket-shopping text-base"></i>
+                        <span class="hidden sm:inline text-sm">Giỏ xinh</span>
+                        <span 
+                            id="cartBadge" 
+                            class="bg-white text-pastel-pinkDeep font-black text-xs min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center shadow-sm transition-transform"
+                        >
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Khu vực Đăng nhập / Tài khoản -->
+                    <div id="authHeaderArea" class="flex items-center gap-2">
+                        <button 
+                            onclick="openLoginModal()"
+                            class="flex items-center gap-2 bg-white hover:bg-pastel-pink/30 text-pastel-choco border-2 border-pastel-pink font-extrabold px-4 py-2 rounded-full text-sm transition-all active:scale-95 cursor-pointer shadow-xs"
+                        >
+                            <i class="fa-solid fa-user-astronaut text-pastel-pinkDeep"></i>
+                            <span>Đăng nhập</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BẢNG ĐIỀU KHIỂN ADMIN (CHỈ HIỆN KHI ĐĂNG NHẬP QUYỀN ADMIN) -->
+    <section id="adminPanel" class="hidden relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 border-2 border-pastel-pinkDeep/50 shadow-cute">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-dashed border-pastel-pink">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-pastel-pinkDeep text-white flex items-center justify-center text-xl shadow-sm">
+                        👑
+                    </div>
+                    <div>
+                        <h2 class="font-display font-black text-lg sm:text-xl text-pastel-choco">
+                            Bảng Điều Khiển Quản Trị (Admin)
+                        </h2>
+                        <p class="text-xs font-semibold text-pastel-chocoLight">
+                            Thêm món mới, chỉnh sửa giá, bật/tắt hết hàng trực tiếp trên thực đơn
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button 
+                        onclick="openItemFormModal()"
+                        class="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-teal-500 hover:to-emerald-400 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Thêm món mới</span>
+                    </button>
+                    <button 
+                        onclick="openConfirmResetModal()"
+                        class="bg-pastel-cream hover:bg-rose-100 text-pastel-choco border border-pastel-pink font-bold text-xs px-3.5 py-2.5 rounded-full transition-colors cursor-pointer"
+                        title="Đưa menu về danh sách ban đầu"
+                    >
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Khôi phục mặc định
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bảng quản lý nhanh danh sách món -->
+            <div class="mt-4 overflow-x-auto max-h-72 overflow-y-auto rounded-2xl border border-pastel-pink/50">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead class="bg-pastel-creamDark text-pastel-choco font-extrabold text-xs uppercase sticky top-0 z-10">
+                        <tr>
+                            <th class="py-3 px-4">Món</th>
+                            <th class="py-3 px-3">Danh mục</th>
+                            <th class="py-3 px-3">Giá bán</th>
+                            <th class="py-3 px-3">Trạng thái</th>
+                            <th class="py-3 px-4 text-right">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminMenuTableBody" class="divide-y divide-pastel-pink/30 bg-white font-semibold">
+                        <!-- Render động bằng JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER CHÀO MỪNG NHỎ XINH -->
+    <section class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6 pb-2">
+        <div class="bg-gradient-to-r from-pastel-pink/70 via-pastel-creamDark to-pastel-mint/70 rounded-3xl p-5 sm:p-7 border-2 border-white shadow-cute flex flex-col sm:flex-row items-center justify-between gap-4 overflow-hidden relative">
+            <div class="text-center sm:text-left z-10">
+                <span class="inline-block bg-white/90 text-pastel-pinkDeep font-extrabold text-xs px-3 py-1 rounded-full mb-2 shadow-sm">
+                    🌸 Ưu đãi ngọt ngào hôm nay
+                </span>
+                <h2 class="font-display font-black text-2xl sm:text-3xl text-pastel-choco leading-tight">
+                    Nạp chút đường cho ngày thêm xinh!
+                </h2>
+                <p class="text-sm sm:text-base font-semibold text-pastel-chocoLight mt-1">
+                    Nhập mã <span class="bg-white px-2 py-0.5 rounded-lg text-pastel-pinkDeep font-black border border-pastel-pink border-dashed">CUTE10</span> giảm ngay 10% cho mọi đơn hàng nha 💖
+                </p>
+            </div>
+            <div class="flex items-center gap-2 text-5xl sm:text-6xl select-none z-10 drop-shadow-sm">
+                <span class="hover:scale-125 transition-transform cursor-default">🧋</span>
+                <span class="hover:scale-125 transition-transform cursor-default">🍰</span>
+                <span class="hover:scale-125 transition-transform cursor-default">🐰</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BỘ LỌC DANH MỤC (CATEGORY TABS) -->
+    <nav class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-4">
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1" id="categoryContainer">
+            <!-- Các nút danh mục sẽ được render bằng JS để đồng bộ trạng thái active mượt mà -->
+        </div>
+    </nav>
+
+    <!-- DANH SÁCH MÓN ĂN / THỨC UỐNG -->
+    <main class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 pb-16 flex-1">
+        <!-- Thanh trạng thái kết quả -->
+        <div class="flex items-center justify-between mb-4">
+            <h3 id="currentCategoryTitle" class="font-display font-extrabold text-lg sm:text-xl text-pastel-choco flex items-center gap-2">
+                <span>✨ Tất cả món ngon</span>
+            </h3>
+            <span id="itemCountLabel" class="text-xs font-bold bg-white/80 px-3 py-1 rounded-full text-pastel-chocoLight border border-pastel-pink/40">
+                12 món
+            </span>
+        </div>
+
+        <!-- Lưới hiển thị các thẻ món (Menu Grid) -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Render động bằng JavaScript -->
+        </div>
+
+        <!-- Trạng thái không tìm thấy món -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-16 px-4 bg-white/70 rounded-3xl border-2 border-dashed border-pastel-pink mt-4">
+            <div class="text-6xl mb-3 animate-bounce">🥺</div>
+            <h4 class="font-display font-black text-xl text-pastel-choco">Huhu, không tìm thấy món này rồi!</h4>
+            <p class="text-sm font-semibold text-pastel-chocoLight mt-1 max-w-md">
+                Bạn thử tìm bằng từ khóa khác hoặc bấm nút bên dưới để xem lại toàn bộ thực đơn siêu ngon của tiệm nhé.
+            </p>
+            <button 
+                onclick="resetFilters(event)"
+                class="mt-5 bg-pastel-pinkDark hover:bg-pastel-pinkDeep text-white font-bold px-6 py-2.5 rounded-full shadow-pill transition-all active:scale-95"
+            >
+                Xem tất cả món ✨
+            </button>
+        </div>
+    </main>
+
+    <!-- FOOTER DỄ THƯƠNG -->
+    <footer class="relative z-10 bg-white/80 border-t-2 border-pastel-pink/40 py-6 text-center text-xs sm:text-sm font-semibold text-pastel-chocoLight">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-bold text-pastel-choco mb-1">🧸 Mochi & Boba — Tiệm Trà Sữa & Bánh Ngọt Pastel</p>
+            <p>Mở cửa mỗi ngày: 08:00 - 22:00 • Giao hàng hỏa tốc trong 20 phút 🛵💨</p>
+        </div>
+    </footer>
+
+    <!-- LỚP PHỦ MỜ (BACKDROP) CHO GIỎ HÀNG -->
+    <div 
+        id="cartBackdrop" 
+        onclick="toggleCart(false)"
+        class="fixed inset-0 bg-pastel-choco/30 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"
+    ></div>
+
+    <!-- NGĂN KÉO GIỎ HÀNG (CART DRAWER) -->
+    <aside 
+        id="cartDrawer"
+        class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-pastel-cream z-50 shadow-2xl border-l-4 border-pastel-pink transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    >
+        <!-- Header Giỏ Hàng -->
+        <div class="p-5 bg-white border-b-2 border-pastel-pink/50 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🧺</span>
+                <div>
+                    <h2 class="font-display font-black text-lg text-pastel-choco leading-none">Giỏ Hàng Xinh Xắn</h2>
+                    <p class="text-xs font-semibold text-pastel-chocoLight mt-1" id="cartDrawerSubtitle">Chưa có món nào trong giỏ</p>
+                </div>
+            </div>
+            <button 
+                onclick="toggleCart(false)"
+                class="w-9 h-9 rounded-full bg-pastel-pink/40 hover:bg-pastel-pinkDark hover:text-white text-pastel-choco flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Đóng giỏ hàng"
+            >
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+        </div>
+
+        <!-- Danh sách món trong giỏ -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+            <!-- Render động các món trong giỏ -->
+        </div>
+
+        <!-- Khu vực Mã giảm giá & Thanh toán -->
+        <div id="cartFooter" class="p-5 bg-white border-t-2 border-pastel-pink/50 space-y-4">
+            <!-- Ô nhập mã giảm giá -->
+            <div>
+                <label class="block text-xs font-extrabold text-pastel-choco mb-1.5">
+                    🎟️ Mã giảm giá cute (Thử: <button type="button" onclick="quickFillPromo('CUTE10')" class="text-pastel-pinkDeep underline cursor-pointer">CUTE10</button> hoặc <button type="button" onclick="quickFillPromo('MOCHI20')" class="text-pastel-pinkDeep underline cursor-pointer">MOCHI20</button>)
+                </label>
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="promoInput"
+                        placeholder="Nhập mã giảm giá..." 
+                        class="flex-1 px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold uppercase text-pastel-choco"
+                    >
+                    <button 
+                        onclick="applyPromoCode()"
+                        class="px-4 py-2 rounded-2xl bg-pastel-mint hover:bg-pastel-mintDark text-pastel-choco font-extrabold text-sm transition-colors cursor-pointer shadow-xs"
+                    >
+                        Áp dụng
+                    </button>
+                </div>
+                <p id="promoMessage" class="text-xs font-bold mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Chi tiết tính tiền -->
+            <div class="space-y-1.5 text-sm bg-pastel-cream/80 p-3.5 rounded-2xl border border-pastel-pink/40">
+                <div class="flex justify-between font-semibold text-pastel-chocoLight">
+                    <span>Tạm tính:</span>
+                    <span id="subtotalText">0đ</span>
+                </div>
+                <div id="discountRow" class="hidden flex justify-between font-bold text-emerald-600">
+                    <span id="discountLabel">Giảm giá:</span>
+                    <span id="discountText">-0đ</span>
+                </div>
+                <div class="flex justify-between font-semibold text-pastel-chocoLight">
+                    <span>Phí giao hàng:</span>
+                    <span class="text-emerald-600 font-bold">Miễn phí 🛵</span>
+                </div>
+                <div class="border-t border-dashed border-pastel-pink pt-2 mt-2 flex justify-between items-center">
+                    <span class="font-extrabold text-pastel-choco">Tổng cộng:</span>
+                    <span id="totalText" class="font-display font-black text-xl text-pastel-pinkDeep">0đ</span>
+                </div>
+            </div>
+
+            <!-- Nút Đặt Hàng Ngay -->
+            <button 
+                onclick="checkoutOrder()"
+                id="checkoutBtn"
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDark to-pastel-pinkDeep hover:from-pastel-pinkDeep hover:to-pastel-pinkDark text-white font-display font-black text-base shadow-pill hover:shadow-cute-hover transform active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                <span>Đặt hàng ngay</span>
+                <i class="fa-solid fa-heart animate-pulse"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MODAL ĐĂNG NHẬP (KHÁCH HÀNG & ADMIN) -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-choco/40 backdrop-blur-xs">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-7 border-4 border-pastel-pink shadow-2xl relative">
+            <button 
+                onclick="closeLoginModal()"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-cream hover:bg-pastel-pinkDark hover:text-white text-pastel-choco flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-pastel-pink/40 flex items-center justify-center text-4xl">
+                    🧸
+                </div>
+                <h3 class="font-display font-black text-2xl text-pastel-choco">Chào mừng bạn ghé tiệm!</h3>
+                <p class="text-xs font-semibold text-pastel-chocoLight mt-1">Đăng nhập để lưu đơn hàng hoặc quản lý thực đơn</p>
+            </div>
+
+            <!-- Chọn nhanh tài khoản khách hàng -->
+            <div class="mb-5">
+                <button 
+                    type="button"
+                    onclick="fillDemoAccount('khachhang', '123456')"
+                    class="w-full p-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-pink/40 border-2 border-pastel-pink flex items-center justify-between transition-all cursor-pointer"
+                >
+                    <div class="text-left">
+                        <div class="text-xs font-black text-pastel-pinkDeep">🌸 Tài khoản Khách hàng mẫu</div>
+                        <div class="text-[11px] font-bold text-pastel-chocoLight mt-0.5">Nhấn để điền nhanh (khachhang / 123456)</div>
+                    </div>
+                    <span class="text-xs font-extrabold bg-white px-2.5 py-1 rounded-full text-pastel-pinkDeep border border-pastel-pink">Điền nhanh</span>
+                </button>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold text-pastel-choco mb-1">Tên đăng nhập</label>
+                    <input 
+                        type="text" 
+                        id="loginUsername" 
+                        required
+                        placeholder="Nhập tên đăng nhập..."
+                        class="w-full px-4 py-2.5 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold text-pastel-choco"
+                    >
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-pastel-choco mb-1">Mật khẩu</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        required
+                        placeholder="Nhập mật khẩu..."
+                        class="w-full px-4 py-2.5 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold text-pastel-choco"
+                    >
+                </div>
+                <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-500 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
+                <button 
+                    type="submit"
+                    class="w-full py-3 rounded-2xl bg-gradient-to-r from-pastel-pinkDark to-pastel-pinkDeep text-white font-display font-black text-base shadow-pill hover:shadow-cute-hover transition-all active:scale-98 cursor-pointer mt-2"
+                >
+                    Đăng nhập ngay ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM / SỬA MÓN (ADMIN) -->
+    <div id="itemFormModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-choco/40 backdrop-blur-xs">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 border-4 border-pastel-pink shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button 
+                onclick="closeItemFormModal()"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-cream hover:bg-pastel-pinkDark hover:text-white text-pastel-choco flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 id="itemFormTitle" class="font-display font-black text-xl text-pastel-choco mb-4">
+                ✨ Thêm món mới vào menu
+            </h3>
+
+            <form onsubmit="handleSaveMenuItem(event)" class="space-y-3.5">
+                <input type="hidden" id="editItemId">
+                
+                <div>
+                    <label class="block text-xs font-extrabold text-pastel-choco mb-1">Tên món *</label>
+                    <input 
+                        type="text" 
+                        id="itemNameInput" 
+                        required
+                        placeholder="VD: Trà Sữa Khoai Môn Kem Cheese"
+                        class="w-full px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold"
+                    >
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-pastel-choco mb-1">Danh mục *</label>
+                        <select 
+                            id="itemCategoryInput"
+                            class="w-full px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold"
+                        >
+                            <option value="milktea">🧋 Trà sữa</option>
+                            <option value="coffee">☕ Cà phê</option>
+                            <option value="cake">🍰 Bánh ngọt</option>
+                            <option value="snack">🍟 Đồ ăn vặt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-pastel-choco mb-1">Giá bán (VNĐ) *</label>
+                        <input 
+                            type="number" 
+                            id="itemPriceInput" 
+                            min="1000" 
+                            step="1000"
+                            required
+                            placeholder="35000"
+                            class="w-full px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold"
+                        >
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-pastel-choco mb-1">Biểu tượng (Emoji)</label>
+                        <input 
+                            type="text" 
+                            id="itemEmojiInput" 
+                            value="🧋"
+                            maxlength="4"
+                            required
+                            class="w-full px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-center text-xl"
+                        >
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-pastel-choco mb-1">Nhãn nổi bật</label>
+                        <select 
+                            id="itemBadgeInput"
+                            class="w-full px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold"
+                        >
+                            <option value="">Không có</option>
+                            <option value="Best Seller">🔥 Best Seller</option>
+                            <option value="Mới">✨ Mới</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-pastel-choco mb-1">Trạng thái phục vụ</label>
+                    <select 
+                        id="itemSoldOutInput"
+                        class="w-full px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-bold"
+                    >
+                        <option value="false">✅ Còn hàng (Sẵn sàng phục vụ)</option>
+                        <option value="true">🚫 Tạm hết hàng</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-pastel-choco mb-1">Mô tả hương vị *</label>
+                    <textarea 
+                        id="itemDescInput" 
+                        rows="2" 
+                        required
+                        placeholder="Mô tả ngắn gọn độ ngon của món..."
+                        class="w-full px-3.5 py-2 rounded-2xl bg-pastel-cream border-2 border-pastel-pink focus:border-pastel-pinkDeep focus:outline-none text-sm font-semibold"
+                    ></textarea>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button 
+                        type="button" 
+                        onclick="closeItemFormModal()"
+                        class="flex-1 py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-pink/40 text-pastel-choco font-extrabold text-sm cursor-pointer"
+                    >
+                        Hủy
+                    </button>
+                    <button 
+                        type="submit"
+                        class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDark to-pastel-pinkDeep text-white font-extrabold text-sm shadow-pill cursor-pointer"
+                    >
+                        Lưu món 💖
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL LỊCH SỬ ĐƠN HÀNG (KHÁCH HÀNG) -->
+    <div id="orderHistoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-choco/40 backdrop-blur-xs">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full p-6 border-4 border-pastel-pink shadow-2xl relative max-h-[85vh] flex flex-col">
+            <button 
+                onclick="closeOrderHistoryModal()"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-cream hover:bg-pastel-pinkDark hover:text-white text-pastel-choco flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-4">
+                <span class="text-3xl">📜</span>
+                <div>
+                    <h3 class="font-display font-black text-xl text-pastel-choco">Lịch Sử Đơn Hàng Của Bạn</h3>
+                    <p class="text-xs font-semibold text-pastel-chocoLight">Các đơn hàng ngọt ngào bạn đã đặt tại Mochi & Boba</p>
+                </div>
+            </div>
+
+            <div id="orderHistoryList" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                <!-- Render động lịch sử đơn -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL XÁC NHẬN KHÔI PHỤC MENU / XÓA MÓN -->
+    <div id="confirmDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-choco/40 backdrop-blur-xs">
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 text-center border-4 border-pastel-pink shadow-2xl">
+            <div class="text-4xl mb-2">🥺</div>
+            <h4 id="confirmDialogTitle" class="font-display font-black text-lg text-pastel-choco">Xác nhận thao tác</h4>
+            <p id="confirmDialogDesc" class="text-xs font-semibold text-pastel-chocoLight mt-1.5"></p>
+            <div class="flex gap-2.5 mt-5">
+                <button 
+                    onclick="closeConfirmDialog()"
+                    class="flex-1 py-2.5 rounded-2xl bg-pastel-cream font-extrabold text-xs text-pastel-choco cursor-pointer"
+                >
+                    Thôi không xóa
+                </button>
+                <button 
+                    id="confirmDialogActionBtn"
+                    class="flex-1 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs cursor-pointer"
+                >
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MÃ QR TRUY CẬP TRANG WEB -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-choco/40 backdrop-blur-xs">
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 text-center border-4 border-pastel-mintDark shadow-2xl relative">
+            <button 
+                onclick="closeQrModal()"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-cream hover:bg-pastel-pinkDark hover:text-white text-pastel-choco flex items-center justify-center transition-colors cursor-pointer"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-12 h-12 mx-auto mb-2 rounded-2xl bg-pastel-mint/70 flex items-center justify-center text-2xl">
+                📱
+            </div>
+            <h3 class="font-display font-black text-xl text-pastel-choco">Quét Mã QR Mở Menu</h3>
+            <p class="text-xs font-semibold text-pastel-chocoLight mt-1">
+                Dùng camera điện thoại quét mã bên dưới để xem thực đơn & đặt món ngay
+            </p>
+
+            <!-- Khung chứa hình ảnh QR -->
+            <div class="my-4 p-4 bg-pastel-cream rounded-3xl border-2 border-dashed border-pastel-pink inline-block shadow-xs">
+                <img 
+                    id="qrCodeImage" 
+                    src="" 
+                    alt="Mã QR Menu Mochi & Boba" 
+                    class="w-48 h-48 mx-auto rounded-xl bg-white p-2 object-contain"
+                >
+            </div>
+
+            <!-- Ô tùy chỉnh link trang web (hữu ích khi mở file local hoặc đổi domain) -->
+            <div class="text-left mb-4">
+                <label class="block text-[11px] font-extrabold text-pastel-choco mb-1">🔗 Đường dẫn trang web của bạn:</label>
+                <div class="flex gap-1.5">
+                    <input 
+                        type="text" 
+                        id="qrUrlInput" 
+                        placeholder="https://ten-web-cua-ban.netlify.app"
+                        class="flex-1 px-3 py-2 rounded-xl bg-pastel-cream border border-pastel-pink text-xs font-bold text-pastel-choco focus:outline-none focus:border-pastel-pinkDeep"
+                    >
+                    <button 
+                        type="button"
+                        onclick="updateQrCode()"
+                        class="px-3 py-2 rounded-xl bg-pastel-pinkDark hover:bg-pastel-pinkDeep text-white font-extrabold text-xs cursor-pointer"
+                    >
+                        Tạo QR
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button 
+                    type="button"
+                    onclick="copyQrLink()"
+                    class="flex-1 py-2.5 rounded-2xl bg-pastel-cream hover:bg-pastel-pink/40 text-pastel-choco font-extrabold text-xs border border-pastel-pink cursor-pointer"
+                >
+                    <i class="fa-regular fa-copy mr-1"></i>Sao chép link
+                </button>
+                <a 
+                    id="downloadQrBtn"
+                    href="#"
+                    download="QR-Menu-Mochi-Boba.png"
+                    target="_blank"
+                    class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
+                >
+                    <i class="fa-solid fa-download"></i>Tải ảnh QR
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP THÔNG BÁO CHUNG (CUTE ALERT POPUP) -->
+    <div id="cutePopupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-choco/40 backdrop-blur-xs">
+        <div id="cutePopupCard" class="bg-white rounded-[2rem] max-w-sm w-full p-6 text-center border-4 border-pastel-pink shadow-2xl transform scale-95 opacity-0 transition-all duration-200">
+            <div id="cutePopupIcon" class="w-16 h-16 mx-auto mb-3 rounded-full bg-pastel-pink/40 flex items-center justify-center text-4xl animate-bounce">
+                ✨
+            </div>
+            <h4 id="cutePopupTitle" class="font-display font-black text-xl text-pastel-choco">Thông báo</h4>
+            <p id="cutePopupMessage" class="text-sm font-semibold text-pastel-chocoLight mt-2 leading-relaxed"></p>
+            <button 
+                onclick="closeCutePopup()"
+                class="mt-5 w-full py-2.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDark to-pastel-pinkDeep text-white font-extrabold text-sm shadow-pill active:scale-95 transition-all cursor-pointer"
+            >
+                Đã hiểu nha 💖
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL THÔNG BÁO ĐẶT HÀNG THÀNH CÔNG SIÊU CUTE -->
+    <div 
+        id="successModal" 
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-choco/40 backdrop-blur-xs"
+    >
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 sm:p-8 text-center border-4 border-pastel-pink shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="successModalContent">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-pastel-mint/60 flex items-center justify-center text-5xl animate-bounce">
+                🎉
+            </div>
+            <h3 class="font-display font-black text-2xl text-pastel-choco">
+                Đặt hàng thành công!
+            </h3>
+            <p class="text-sm font-semibold text-pastel-chocoLight mt-2 leading-relaxed">
+                Cảm ơn bạn đã chọn <span class="text-pastel-pinkDeep font-bold">Mochi & Boba</span>! Các bạn gấu barista đang pha chế món ngon và sẽ giao tới bạn ngay lập tức nha 🧸🧋✨
+            </p>
+            <div class="mt-4 p-3 rounded-2xl bg-pastel-cream border border-pastel-pink/50 text-xs font-bold text-pastel-choco">
+                Mã đơn của bạn: <span id="orderCodeDisplay" class="text-pastel-pinkDeep">#MB8829</span>
+            </div>
+            <button 
+                onclick="closeSuccessModal()"
+                class="mt-6 w-full py-3 rounded-2xl bg-pastel-pinkDark hover:bg-pastel-pinkDeep text-white font-extrabold text-sm shadow-pill transition-all active:scale-95 cursor-pointer"
+            >
+                Tuyệt vời quá! 💖
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO NHỎ KHI THÊM MÓN -->
+    <div 
+        id="toastContainer" 
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2"
+    ></div>
+
+    <script>
+        // ==========================================
+        // DỮ LIỆU THỰC ĐƠN (MENU DATA)
+        // ==========================================
+        const CATEGORIES = [
+            { id: 'all', name: 'Tất cả', icon: '✨' },
+            { id: 'milktea', name: 'Trà sữa', icon: '🧋' },
+            { id: 'coffee', name: 'Cà phê', icon: '☕' },
+            { id: 'cake', name: 'Bánh ngọt', icon: '🍰' },
+            { id: 'snack', name: 'Đồ ăn vặt', icon: '🍟' }
+        ];
+
+        const DEFAULT_MENU_ITEMS = [
+            {
+                id: 1,
+                name: 'Trà Sữa Trân Châu Đường Đen',
+                category: 'milktea',
+                price: 38000,
+                emoji: '🧋',
+                bgClass: 'from-amber-100 to-pastel-creamDark',
+                badge: 'Best Seller',
+                badgeColor: 'bg-pastel-pinkDeep text-white',
+                soldOut: false,
+                desc: 'Sữa tươi thanh trùng béo ngậy hòa quyện trân châu đường đen nấu chậm dẻo mềm.'
+            },
+            {
+                id: 2,
+                name: 'Trà Dâu Tằm Kem Cheese',
+                category: 'milktea',
+                price: 42000,
+                emoji: '🍓',
+                bgClass: 'from-pastel-pink/70 to-rose-100',
+                badge: 'Mới',
+                badgeColor: 'bg-emerald-400 text-white',
+                soldOut: false,
+                desc: 'Trà lài thanh mát kết hợp mứt dâu tằm Đà Lạt chua ngọt và lớp kem phô mai mặn béo.'
+            },
+            {
+                id: 3,
+                name: 'Matcha Latte Kem Mây',
+                category: 'milktea',
+                price: 45000,
+                emoji: '🍵',
+                bgClass: 'from-pastel-mint/80 to-emerald-100',
+                badge: 'Best Seller',
+                badgeColor: 'bg-pastel-pinkDeep text-white',
+                soldOut: false,
+                desc: 'Bột trà xanh Uji Nhật Bản thượng hạng phủ lớp bọt kem sữa mịn như mây.'
+            },
+            {
+                id: 4,
+                name: 'Bạc Xỉu Gấu Bông',
+                category: 'coffee',
+                price: 35000,
+                emoji: '🧸',
+                bgClass: 'from-orange-100 to-amber-50',
+                badge: 'Best Seller',
+                badgeColor: 'bg-pastel-pinkDeep text-white',
+                soldOut: false,
+                desc: 'Cà phê sữa ngọt dịu thơm lừng, kèm viên đá hình chú gấu nâu siêu đáng yêu.'
+            },
+            {
+                id: 5,
+                name: 'Cà Phê Muối Kem Béo',
+                category: 'coffee',
+                price: 39000,
+                emoji: '🧂',
+                bgClass: 'from-stone-200 to-amber-100',
+                badge: null,
+                soldOut: false,
+                desc: 'Hương vị cà phê phin đậm đà cân bằng hoàn hảo với lớp kem muối biển mằn mặn.'
+            },
+            {
+                id: 6,
+                name: 'Caramel Macchiato Đá',
+                category: 'coffee',
+                price: 44000,
+                emoji: '🍮',
+                bgClass: 'from-yellow-100 to-orange-100',
+                badge: 'Mới',
+                badgeColor: 'bg-emerald-400 text-white',
+                soldOut: false,
+                desc: 'Espresso thơm nồng hòa cùng sữa tươi đánh bọt và sốt caramel ngọt ngào.'
+            },
+            {
+                id: 7,
+                name: 'Bánh Kem Dâu Tây Mochi',
+                category: 'cake',
+                price: 48000,
+                emoji: '🍰',
+                bgClass: 'from-pastel-pink/80 to-pink-100',
+                badge: 'Best Seller',
+                badgeColor: 'bg-pastel-pinkDeep text-white',
+                soldOut: false,
+                desc: 'Cốt bánh bông lan mềm tan bọc lớp vỏ mochi dẻo dai cùng kem tươi dâu tây.'
+            },
+            {
+                id: 8,
+                name: 'Cupcake Thỏ Hồng Kem Bơ',
+                category: 'cake',
+                price: 32000,
+                emoji: '🧁',
+                bgClass: 'from-purple-100 to-pastel-pink/60',
+                badge: 'Mới',
+                badgeColor: 'bg-emerald-400 text-white',
+                soldOut: false,
+                desc: 'Bánh cupcake vani thơm lừng trang trí tai thỏ kẹo đường xinh xắn.'
+            },
+            {
+                id: 9,
+                name: 'Bánh Croissant Trứng Muối',
+                category: 'cake',
+                price: 36000,
+                emoji: '🥐',
+                bgClass: 'from-amber-100 to-yellow-50',
+                badge: null,
+                soldOut: false,
+                desc: 'Bánh sừng bò ngàn lớp giòn rụm, nhân sốt trứng muối tan chảy béo ngậy.'
+            },
+            {
+                id: 10,
+                name: 'Khoai Tây Lắc Phô Mai',
+                category: 'snack',
+                price: 29000,
+                emoji: '🍟',
+                bgClass: 'from-yellow-100 to-amber-100',
+                badge: 'Best Seller',
+                badgeColor: 'bg-pastel-pinkDeep text-white',
+                soldOut: false,
+                desc: 'Khoai tây chiên vàng giòn rụm phủ đầy bột phô mai thơm béo ăn là ghiền.'
+            },
+            {
+                id: 11,
+                name: 'Bánh Gà Phô Mai Kéo Sợi',
+                category: 'snack',
+                price: 34000,
+                emoji: '🧀',
+                bgClass: 'from-orange-100 to-yellow-100',
+                badge: 'Mới',
+                badgeColor: 'bg-emerald-400 text-white',
+                soldOut: false,
+                desc: 'Lớp vỏ giòn tan ôm trọn nhân thịt gà mềm ngọt và phô mai mozzarella kéo sợi.'
+            },
+            {
+                id: 12,
+                name: 'Bánh Cá Taiyaki Đậu Đỏ',
+                category: 'snack',
+                price: 25000,
+                emoji: '🐟',
+                bgClass: 'from-pastel-mint/70 to-teal-50',
+                badge: null,
+                soldOut: false,
+                desc: 'Bánh nướng hình chú cá may mắn nóng hổi với nhân đậu đỏ Nhật ngọt thanh.'
+            }
+        ];
+
+        // Danh sách tài khoản mẫu
+        const DEMO_USERS = {
+            'khachhang': { password: '123456', role: 'customer', displayName: 'Bạn Nhỏ Đáng Yêu 🌸' },
+            'admin': { password: 'Phatdeptrai_123', role: 'admin', displayName: 'Chủ Tiệm Đẹp Trai 👑' }
+        };
+
+        // Danh sách mã giảm giá hợp lệ
+        const PROMO_CODES = {
+            'CUTE10': { type: 'percent', value: 10, label: 'Giảm 10% (CUTE10)' },
+            'MOCHI20': { type: 'percent', value: 20, label: 'Giảm 20% (MOCHI20)' },
+            'FREESHIP': { type: 'fixed', value: 15000, label: 'Giảm 15.000đ (FREESHIP)' }
+        };
+
+        // ==========================================
+        // TRẠNG THÁI ỨNG DỤNG & LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEYS = {
+            MENU: 'mochi_boba_menu_v1',
+            USER: 'mochi_boba_user_v1',
+            ORDERS: 'mochi_boba_orders_v1'
+        };
+
+        let menuItems = loadMenuFromStorage();
+        let currentUser = loadUserFromStorage();
+        let orderHistory = loadOrdersFromStorage();
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let cart = []; // [{ id, name, price, emoji, qty }]
+        let appliedPromo = null;
+
+        function loadMenuFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.MENU);
+                if (saved) return JSON.parse(saved);
+            } catch (e) { console.error(e); }
+            return JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS));
+        }
+
+        function saveMenuToStorage() {
+            localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+        }
+
+        function loadUserFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.USER);
+                return saved ? JSON.parse(saved) : null;
+            } catch (e) { return null; }
+        }
+
+        function loadOrdersFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.ORDERS);
+                return saved ? JSON.parse(saved) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveOrdersToStorage() {
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orderHistory));
+        }
+
+        // ==========================================
+        // HÀM TIỆN ÍCH (HELPERS)
+        // ==========================================
+        function formatVND(amount) {
+            return amount.toLocaleString('vi-VN') + 'đ';
+        }
+
+        function getCategoryBgClass(category) {
+            const map = {
+                milktea: 'from-pastel-pink/70 to-amber-50',
+                coffee: 'from-orange-100 to-amber-50',
+                cake: 'from-pastel-pink/80 to-purple-50',
+                snack: 'from-pastel-mint/70 to-yellow-50'
+            };
+            return map[category] || 'from-pastel-pink/60 to-pastel-creamDark';
+        }
+
+        // ==========================================
+        // HỆ THỐNG ĐĂNG NHẬP (AUTH)
+        // ==========================================
+        function openLoginModal() {
+            document.getElementById('loginErrorMsg').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function fillDemoAccount(username, password) {
+            document.getElementById('loginUsername').value = username;
+            document.getElementById('loginPassword').value = password;
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginErrorMsg');
+
+            const account = DEMO_USERS[username];
+            if (!account || account.password !== password) {
+                errorEl.textContent = '😿 Sai tên đăng nhập hoặc mật khẩu rồi! Kiểm tra lại nhé.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            currentUser = {
+                username: username,
+                role: account.role,
+                displayName: account.displayName
+            };
+            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+            closeLoginModal();
+            updateAuthUI();
+            renderMenu();
+            showCutePopup(
+                account.role === 'admin' ? '👑' : '🌸',
+                'Đăng nhập thành công!',
+                account.role === 'admin' 
+                    ? `Chào mừng ${currentUser.displayName}! Bạn có thể thêm, sửa giá hoặc đổi trạng thái món trực tiếp ngay bây giờ.` 
+                    : `Chào mừng ${currentUser.displayName} đã quay lại tiệm Mochi & Boba!`
+            );
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem(STORAGE_KEYS.USER);
+            updateAuthUI();
+            renderMenu();
+            showCutePopup('👋', 'Đã đăng xuất', 'Hẹn gặp lại bạn lần sau nha!');
+        }
+
+        function updateAuthUI() {
+            const authArea = document.getElementById('authHeaderArea');
+            const adminPanel = document.getElementById('adminPanel');
+
+            if (!currentUser) {
+                adminPanel.classList.add('hidden');
+                authArea.innerHTML = `
+                    <button 
+                        onclick="openLoginModal()"
+                        class="flex items-center gap-2 bg-white hover:bg-pastel-pink/30 text-pastel-choco border-2 border-pastel-pink font-extrabold px-4 py-2 rounded-full text-sm transition-all active:scale-95 cursor-pointer shadow-xs"
+                    >
+                        <i class="fa-solid fa-user-astronaut text-pastel-pinkDeep"></i>
+                        <span>Đăng nhập</span>
+                    </button>
+                `;
+                return;
+            }
+
+            if (currentUser.role === 'admin') {
+                adminPanel.classList.remove('hidden');
+                renderAdminTable();
+                authArea.innerHTML = `
+                    <div class="flex items-center gap-2 bg-pastel-mint/70 border-2 border-pastel-mintDark px-3.5 py-1.5 rounded-full">
+                        <span class="text-xs font-black text-emerald-800">👑 Admin</span>
+                        <button 
+                            onclick="logoutUser()" 
+                            class="text-xs font-extrabold text-rose-600 hover:underline ml-1 cursor-pointer"
+                            title="Đăng xuất"
+                        >
+                            Thoát
+                        </button>
+                    </div>
+                `;
+            } else {
+                adminPanel.classList.add('hidden');
+                authArea.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <button 
+                            onclick="openOrderHistoryModal()"
+                            class="flex items-center gap-1.5 bg-white hover:bg-pastel-pink/30 text-pastel-choco border-2 border-pastel-pink font-extrabold px-3 py-2 rounded-full text-xs transition-all cursor-pointer"
+                            title="Xem lịch sử đơn hàng"
+                        >
+                            <span>📜</span>
+                            <span class="hidden sm:inline">Đơn của tôi</span>
+                        </button>
+                        <button 
+                            onclick="logoutUser()"
+                            class="w-9 h-9 rounded-full bg-pastel-pink/40 hover:bg-rose-500 hover:text-white text-pastel-choco flex items-center justify-center transition-colors cursor-pointer"
+                            title="Đăng xuất (${currentUser.displayName})"
+                        >
+                            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // ==========================================
+        // QUẢN TRỊ MENU (ADMIN CRUD)
+        // ==========================================
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminMenuTableBody');
+            const catNames = {
+                milktea: '🧋 Trà sữa',
+                coffee: '☕ Cà phê',
+                cake: '🍰 Bánh ngọt',
+                snack: '🍟 Đồ ăn vặt'
+            };
+
+            tbody.innerHTML = menuItems.map(item => `
+                <tr class="hover:bg-pastel-cream/70 transition-colors">
+                    <td class="py-2.5 px-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-2xl">${item.emoji}</span>
+                            <div>
+                                <div class="font-extrabold text-pastel-choco">${item.name}</div>
+                                ${item.badge ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-pastel-pink/60 text-pastel-pinkDeep">${item.badge}</span>` : ''}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-3 text-xs text-pastel-chocoLight">${catNames[item.category] || item.category}</td>
+                    <td class="py-2.5 px-3 font-extrabold text-pastel-pinkDeep">${formatVND(item.price)}</td>
+                    <td class="py-2.5 px-3">
+                        <button 
+                            onclick="toggleItemSoldOut(${item.id})"
+                            class="px-2.5 py-1 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
+                                item.soldOut 
+                                ? 'bg-rose-100 text-rose-600 hover:bg-rose-200' 
+                                : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+                            }"
+                        >
+                            ${item.soldOut ? '🚫 Hết hàng' : '✅ Còn hàng'}
+                        </button>
+                    </td>
+                    <td class="py-2.5 px-4 text-right whitespace-nowrap">
+                        <button 
+                            onclick="openItemFormModal(${item.id})"
+                            class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-extrabold mr-1 cursor-pointer"
+                            title="Sửa món"
+                        >
+                            <i class="fa-solid fa-pen"></i> Sửa
+                        </button>
+                        <button 
+                            onclick="confirmDeleteMenuItem(${item.id})"
+                            class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold cursor-pointer"
+                            title="Xóa món"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openItemFormModal(itemId = null) {
+            const modal = document.getElementById('itemFormModal');
+            const title = document.getElementById('itemFormTitle');
+
+            if (itemId) {
+                const item = menuItems.find(m => m.id === itemId);
+                if (!item) return;
+                title.textContent = '✏️ Chỉnh sửa món';
+                document.getElementById('editItemId').value = item.id;
+                document.getElementById('itemNameInput').value = item.name;
+                document.getElementById('itemCategoryInput').value = item.category;
+                document.getElementById('itemPriceInput').value = item.price;
+                document.getElementById('itemEmojiInput').value = item.emoji;
+                document.getElementById('itemBadgeInput').value = item.badge || '';
+                document.getElementById('itemSoldOutInput').value = item.soldOut ? 'true' : 'false';
+                document.getElementById('itemDescInput').value = item.desc;
+            } else {
+                title.textContent = '✨ Thêm món mới vào menu';
+                document.getElementById('editItemId').value = '';
+                document.getElementById('itemNameInput').value = '';
+                document.getElementById('itemCategoryInput').value = 'milktea';
+                document.getElementById('itemPriceInput').value = '35000';
+                document.getElementById('itemEmojiInput').value = '🧋';
+                document.getElementById('itemBadgeInput').value = 'Mới';
+                document.getElementById('itemSoldOutInput').value = 'false';
+                document.getElementById('itemDescInput').value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeItemFormModal() {
+            document.getElementById('itemFormModal').classList.add('hidden');
+            document.getElementById('itemFormModal').classList.remove('flex');
+        }
+
+        function handleSaveMenuItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editItemId').value;
+            const name = document.getElementById('itemNameInput').value.trim();
+            const category = document.getElementById('itemCategoryInput').value;
+            const price = parseInt(document.getElementById('itemPriceInput').value, 10) || 30000;
+            const emoji = document.getElementById('itemEmojiInput').value.trim() || '🧋';
+            const badge = document.getElementById('itemBadgeInput').value || null;
+            const soldOut = document.getElementById('itemSoldOutInput').value === 'true';
+            const desc = document.getElementById('itemDescInput').value.trim();
+
+            const badgeColor = badge === 'Best Seller' ? 'bg-pastel-pinkDeep text-white' : 'bg-emerald-400 text-white';
+
+            if (editId) {
+                const idx = menuItems.findIndex(m => m.id === Number(editId));
+                if (idx !== -1) {
+                    menuItems[idx] = {
+                        ...menuItems[idx],
+                        name, category, price, emoji, badge, badgeColor, soldOut, desc,
+                        bgClass: getCategoryBgClass(category)
+                    };
+                    showCutePopup('✏️', 'Cập nhật thành công!', `Món "${name}" đã được lưu thay đổi lên thực đơn.`);
+                }
+            } else {
+                const newItem = {
+                    id: Date.now(),
+                    name,
+                    category,
+                    price,
+                    emoji,
+                    bgClass: getCategoryBgClass(category),
+                    badge,
+                    badgeColor,
+                    soldOut,
+                    desc
+                };
+                menuItems.unshift(newItem);
+                showCutePopup('🎉', 'Thêm món mới thành công!', `Món "${name}" (${formatVND(price)}) đã xuất hiện trên thực đơn!`);
+            }
+
+            saveMenuToStorage();
+            closeItemFormModal();
+            renderAdminTable();
+            renderMenu();
+        }
+
+        function toggleItemSoldOut(itemId) {
+            const item = menuItems.find(m => m.id === itemId);
+            if (!item) return;
+            item.soldOut = !item.soldOut;
+            saveMenuToStorage();
+            renderAdminTable();
+            renderMenu();
+            showCutePopup(
+                item.soldOut ? '🚫' : '✅',
+                'Đã đổi trạng thái món',
+                item.soldOut ? `Món "${item.name}" đã chuyển sang Tạm hết hàng.` : `Món "${item.name}" đã sẵn sàng phục vụ trở lại!`
+            );
+        }
+
+        function confirmDeleteMenuItem(itemId) {
+            const item = menuItems.find(m => m.id === itemId);
+            if (!item) return;
+
+            document.getElementById('confirmDialogTitle').textContent = 'Xóa món khỏi thực đơn?';
+            document.getElementById('confirmDialogDesc').textContent = `Bạn có chắc muốn xóa món "${item.name}" không?`;
+            const actionBtn = document.getElementById('confirmDialogActionBtn');
+            actionBtn.onclick = () => {
+                menuItems = menuItems.filter(m => m.id !== itemId);
+                saveMenuToStorage();
+                renderAdminTable();
+                renderMenu();
+                closeConfirmDialog();
+                showCutePopup('🗑️', 'Đã xóa món!', `Món "${item.name}" đã được gỡ khỏi thực đơn.`);
+            };
+
+            document.getElementById('confirmDialogModal').classList.remove('hidden');
+            document.getElementById('confirmDialogModal').classList.add('flex');
+        }
+
+        function openConfirmResetModal() {
+            document.getElementById('confirmDialogTitle').textContent = 'Khôi phục thực đơn gốc?';
+            document.getElementById('confirmDialogDesc').textContent = 'Toàn bộ món bạn thêm/sửa sẽ quay về danh sách mặc định ban đầu của tiệm.';
+            const actionBtn = document.getElementById('confirmDialogActionBtn');
+            actionBtn.onclick = () => {
+                menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS));
+                saveMenuToStorage();
+                renderAdminTable();
+                renderMenu();
+                closeConfirmDialog();
+                showCutePopup('✨', 'Khôi phục thành công!', 'Thực đơn đã quay về danh sách mặc định ban đầu.');
+            };
+
+            document.getElementById('confirmDialogModal').classList.remove('hidden');
+            document.getElementById('confirmDialogModal').classList.add('flex');
+        }
+
+        function closeConfirmDialog() {
+            document.getElementById('confirmDialogModal').classList.add('hidden');
+            document.getElementById('confirmDialogModal').classList.remove('flex');
+        }
+
+        // ==========================================
+        // MÃ QR TRUY CẬP TRANG WEB
+        // ==========================================
+        function openQrModal() {
+            const urlInput = document.getElementById('qrUrlInput');
+            const currentUrl = window.location.href.startsWith('http') 
+                ? window.location.href 
+                : 'https://mochi-boba-cute.netlify.app';
+            if (!urlInput.value) {
+                urlInput.value = currentUrl;
+            }
+            updateQrCode();
+            document.getElementById('qrModal').classList.remove('hidden');
+            document.getElementById('qrModal').classList.add('flex');
+        }
+
+        function closeQrModal() {
+            document.getElementById('qrModal').classList.add('hidden');
+            document.getElementById('qrModal').classList.remove('flex');
+        }
+
+        function updateQrCode() {
+            const url = document.getElementById('qrUrlInput').value.trim() || 'https://mochi-boba-cute.netlify.app';
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=5C4033&bgcolor=FFFFFF&data=${encodeURIComponent(url)}`;
+            document.getElementById('qrCodeImage').src = qrApiUrl;
+            document.getElementById('downloadQrBtn').href = qrApiUrl;
+        }
+
+        function copyQrLink() {
+            const input = document.getElementById('qrUrlInput');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showCutePopup('📋', 'Đã sao chép đường dẫn!', 'Bạn có thể dán và gửi link menu này cho bạn bè hoặc khách hàng ngay.');
+        }
+
+        // ==========================================
+        // POPUP THÔNG BÁO CHUNG (CUTE MODAL POPUP)
+        // ==========================================
+        function showCutePopup(icon, title, message) {
+            const modal = document.getElementById('cutePopupModal');
+            const card = document.getElementById('cutePopupCard');
+            document.getElementById('cutePopupIcon').textContent = icon;
+            document.getElementById('cutePopupTitle').textContent = title;
+            document.getElementById('cutePopupMessage').textContent = message;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeCutePopup() {
+            const modal = document.getElementById('cutePopupModal');
+            const card = document.getElementById('cutePopupCard');
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        // ==========================================
+        // RENDER DANH MỤC (CATEGORIES)
+        // ==========================================
+        function renderCategories() {
+            const container = document.getElementById('categoryContainer');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = currentCategory === cat.id;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.id}')"
+                        class="flex items-center gap-2 px-5 py-2.5 rounded-full font-extrabold text-sm whitespace-nowrap transition-all duration-300 cursor-pointer transform active:scale-95 ${
+                            isActive 
+                            ? 'bg-gradient-to-r from-pastel-pinkDark to-pastel-pinkDeep text-white shadow-pill scale-105' 
+                            : 'bg-white/90 hover:bg-pastel-pink/40 text-pastel-choco border border-pastel-pink/60'
+                        }"
+                    >
+                        <span class="text-base">${cat.icon}</span>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(categoryId) {
+            currentCategory = categoryId;
+            const catObj = CATEGORIES.find(c => c.id === categoryId);
+            document.getElementById('currentCategoryTitle').innerHTML = `<span>${catObj.icon} ${catObj.id === 'all' ? 'Tất cả món ngon' : catObj.name}</span>`;
+            renderCategories();
+            renderMenu();
+        }
+
+        // ==========================================
+        // RENDER THỰC ĐƠN (MENU GRID)
+        // ==========================================
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('itemCountLabel');
+
+            // Lọc theo danh mục & từ khóa tìm kiếm
+            const filtered = menuItems.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                    item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} món`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            const isAdmin = currentUser && currentUser.role === 'admin';
+
+            grid.innerHTML = filtered.map((item, index) => `
+                <article 
+                    style="animation-delay: ${index * 45}ms"
+                    class="card-animate bg-white rounded-[1.75rem] p-4 border-2 border-pastel-pink/40 shadow-cute hover:shadow-cute-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${item.soldOut ? 'opacity-75' : ''}"
+                >
+                    <!-- Nút chỉnh sửa nhanh cho Admin ngay trên thẻ món -->
+                    ${isAdmin ? `
+                        <button 
+                            onclick="openItemFormModal(${item.id})"
+                            class="absolute top-3.5 right-3.5 z-10 bg-amber-400 hover:bg-amber-500 text-white text-[11px] font-black px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 cursor-pointer transition-transform hover:scale-105"
+                            title="Chỉnh sửa món này"
+                        >
+                            <i class="fa-solid fa-pen"></i> Sửa món
+                        </button>
+                    ` : ''}
+
+                    <!-- Nhãn Best Seller / Mới / Hết hàng -->
+                    ${item.soldOut ? `
+                        <span class="absolute top-3.5 left-3.5 z-10 bg-stone-600 text-white text-[11px] font-black px-3 py-1 rounded-full shadow-sm tracking-wide">
+                            🚫 Tạm hết hàng
+                        </span>
+                    ` : (item.badge ? `
+                        <span class="absolute top-3.5 left-3.5 z-10 ${item.badgeColor} text-[11px] font-black px-3 py-1 rounded-full shadow-sm tracking-wide">
+                            ${item.badge === 'Best Seller' ? '🔥 Best Seller' : '✨ Mới'}
+                        </span>
+                    ` : '')}
+
+                    <div>
+                        <!-- Khung hình minh họa Emoji dễ thương -->
+                        <div class="w-full h-40 rounded-2xl bg-gradient-to-br ${item.bgClass} flex items-center justify-center mb-3.5 relative overflow-hidden">
+                            <span class="text-7xl select-none transform group-hover:scale-115 group-hover:rotate-6 transition-transform duration-300 drop-shadow-sm ${item.soldOut ? 'grayscale' : ''}">
+                                ${item.emoji}
+                            </span>
+                            <!-- Họa tiết bong bóng trang trí -->
+                            <div class="absolute -bottom-3 -right-3 w-14 h-14 rounded-full bg-white/40"></div>
+                            <div class="absolute top-2 right-3 w-4 h-4 rounded-full bg-white/50"></div>
+                        </div>
+
+                        <!-- Tên món & Mô tả -->
+                        <h4 class="font-display font-black text-base sm:text-lg text-pastel-choco group-hover:text-pastel-pinkDeep transition-colors line-clamp-1">
+                            ${item.name}
+                        </h4>
+                        <p class="text-xs font-semibold text-pastel-chocoLight mt-1 line-clamp-2 leading-relaxed">
+                            ${item.desc}
+                        </p>
+                    </div>
+
+                    <!-- Giá tiền & Nút Thêm vào giỏ -->
+                    <div class="mt-4 pt-3 border-t border-dashed border-pastel-pink/50 flex items-center justify-between gap-2">
+                        <span class="font-display font-black text-lg text-pastel-pinkDeep">
+                            ${formatVND(item.price)}
+                        </span>
+                        ${item.soldOut ? `
+                            <span class="bg-stone-200 text-stone-500 font-extrabold text-xs px-3.5 py-2 rounded-full cursor-not-allowed">
+                                Hết món
+                            </span>
+                        ` : `
+                            <button 
+                                onclick="addToCart(${item.id}, this)"
+                                class="bg-pastel-pink/60 hover:bg-pastel-pinkDark text-pastel-choco hover:text-white font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                            >
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>Thêm vào giỏ</span>
+                            </button>
+                        `}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==========================================
+        // TÌM KIẾM (SEARCH)
+        // ==========================================
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                if (clearSearchBtn) {
+                    if (searchQuery.length > 0) {
+                        clearSearchBtn.classList.remove('hidden');
+                    } else {
+                        clearSearchBtn.classList.add('hidden');
+                    }
+                }
+                renderMenu();
+            });
+        }
+
+        function clearSearch() {
+            if (searchInput) {
+                searchInput.value = '';
+                searchInput.focus();
+            }
+            searchQuery = '';
+            if (clearSearchBtn) {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderMenu();
+        }
+
+        function resetFilters(e) {
+            if (e) e.preventDefault();
+            currentCategory = 'all';
+            if (searchInput) searchInput.value = '';
+            searchQuery = '';
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+            document.getElementById('currentCategoryTitle').innerHTML = `<span>✨ Tất cả món ngon</span>`;
+            renderCategories();
+            renderMenu();
+        }
+
+        // ==========================================
+        // GIỎ HÀNG (CART LOGIC & DRAWER)
+        // ==========================================
+        function addToCart(itemId, btnElement) {
+            const product = menuItems.find(p => p.id === itemId);
+            if (!product || product.soldOut) return;
+
+            // Hiệu ứng nảy jelly trên nút bấm
+            if (btnElement) {
+                btnElement.classList.remove('animate-jelly');
+                void btnElement.offsetWidth; // trigger reflow
+                btnElement.classList.add('animate-jelly');
+            }
+
+            const existing = cart.find(item => item.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    emoji: product.emoji,
+                    qty: 1
+                });
+            }
+
+            // Hiệu ứng nảy badge giỏ hàng trên Header
+            const badge = document.getElementById('cartBadge');
+            badge.classList.remove('animate-jelly');
+            void badge.offsetWidth;
+            badge.classList.add('animate-jelly');
+
+            updateCartUI();
+            showToast(`Đã thêm ${product.emoji} ${product.name} vào giỏ!`);
+        }
+
+        function updateItemQty(itemId, delta) {
+            const index = cart.findIndex(item => item.id === itemId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const subtitle = document.getElementById('cartDrawerSubtitle');
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+            subtitle.textContent = totalItems > 0 ? `Đang có ${totalItems} món ngon chờ bạn` : 'Chưa có món nào trong giỏ';
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4">
+                        <div class="text-6xl mb-3 opacity-80">🧺</div>
+                        <p class="font-display font-extrabold text-base text-pastel-choco">Giỏ hàng đang trống trơn nè!</p>
+                        <p class="text-xs font-semibold text-pastel-chocoLight mt-1">Hãy chọn vài ly trà sữa hoặc bánh ngọt để lấp đầy chiếc bụng đói nha~</p>
+                        <button 
+                            onclick="toggleCart(false)"
+                            class="mt-5 px-5 py-2 rounded-full bg-pastel-pink text-pastel-choco font-bold text-xs hover:bg-pastel-pinkDark hover:text-white transition-colors cursor-pointer"
+                        >
+                            Quay lại chọn món ✨
+                        </button>
+                    </div>
+                `;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-3 rounded-2xl border border-pastel-pink/50 shadow-xs flex items-center gap-3 transition-all">
+                        <div class="w-14 h-14 rounded-xl bg-pastel-creamDark flex items-center justify-center text-3xl shrink-0">
+                            ${item.emoji}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h5 class="font-bold text-sm text-pastel-choco truncate">${item.name}</h5>
+                            <p class="font-display font-extrabold text-xs text-pastel-pinkDeep mt-0.5">${formatVND(item.price)}</p>
+                            
+                            <!-- Bộ điều chỉnh số lượng -->
+                            <div class="flex items-center gap-2.5 mt-2">
+                                <button 
+                                    onclick="updateItemQty(${item.id}, -1)"
+                                    class="w-6 h-6 rounded-full bg-pastel-cream hover:bg-pastel-pink text-pastel-choco font-bold text-xs flex items-center justify-center transition-colors cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-minus text-[10px]"></i>
+                                </button>
+                                <span class="font-extrabold text-xs w-5 text-center">${item.qty}</span>
+                                <button 
+                                    onclick="updateItemQty(${item.id}, 1)"
+                                    class="w-6 h-6 rounded-full bg-pastel-pink/60 hover:bg-pastel-pinkDark hover:text-white text-pastel-choco font-bold text-xs flex items-center justify-center transition-colors cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button 
+                            onclick="removeCartItem(${item.id})"
+                            class="text-pastel-chocoLight/60 hover:text-rose-500 p-2 transition-colors cursor-pointer"
+                            title="Xóa món"
+                        >
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            calculateTotals();
+        }
+
+        // ==========================================
+        // MÃ GIẢM GIÁ & TÍNH TIỀN
+        // ==========================================
+        function quickFillPromo(code) {
+            document.getElementById('promoInput').value = code;
+            applyPromoCode();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promoInput');
+            const msg = document.getElementById('promoMessage');
+            const code = input.value.trim().toUpperCase();
+
+            msg.classList.remove('hidden', 'text-emerald-600', 'text-rose-500');
+
+            if (!code) {
+                appliedPromo = null;
+                msg.textContent = 'Vui lòng nhập mã giảm giá trước nhé!';
+                msg.classList.add('text-rose-500');
+                calculateTotals();
+                return;
+            }
+
+            if (PROMO_CODES[code]) {
+                appliedPromo = PROMO_CODES[code];
+                msg.textContent = `🎉 Áp dụng thành công: ${appliedPromo.label}`;
+                msg.classList.add('text-emerald-600');
+            } else {
+                appliedPromo = null;
+                msg.textContent = '😿 Mã không hợp lệ rồi, thử CUTE10 xem sao!';
+                msg.classList.add('text-rose-500');
+            }
+
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            let discount = 0;
+
+            const discountRow = document.getElementById('discountRow');
+            const discountLabel = document.getElementById('discountLabel');
+            const discountText = document.getElementById('discountText');
+
+            if (appliedPromo && subtotal > 0) {
+                if (appliedPromo.type === 'percent') {
+                    discount = Math.round(subtotal * (appliedPromo.value / 100));
+                } else {
+                    discount = Math.min(subtotal, appliedPromo.value);
+                }
+                discountRow.classList.remove('hidden');
+                discountLabel.textContent = appliedPromo.label + ':';
+                discountText.textContent = `-${formatVND(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            const finalTotal = Math.max(0, subtotal - discount);
+
+            document.getElementById('subtotalText').textContent = formatVND(subtotal);
+            document.getElementById('totalText').textContent = formatVND(finalTotal);
+        }
+
+        // ==========================================
+        // MỞ / ĐÓNG NGĂN KÉO GIỎ HÀNG
+        // ==========================================
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartBackdrop');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // ==========================================
+        // ĐẶT HÀNG & THÔNG BÁO THÀNH CÔNG
+        // ==========================================
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+
+            // Tạo mã đơn ngẫu nhiên dễ thương
+            const randomCode = '#MB' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('orderCodeDisplay').textContent = randomCode;
+
+            // Lưu đơn hàng vào lịch sử (nếu khách đang đăng nhập hoặc lưu chung)
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            let discount = 0;
+            if (appliedPromo) {
+                discount = appliedPromo.type === 'percent' 
+                    ? Math.round(subtotal * (appliedPromo.value / 100)) 
+                    : Math.min(subtotal, appliedPromo.value);
+            }
+            const finalTotal = Math.max(0, subtotal - discount);
+
+            orderHistory.unshift({
+                code: randomCode,
+                user: currentUser ? currentUser.username : 'guest',
+                date: new Date().toLocaleString('vi-VN'),
+                items: JSON.parse(JSON.stringify(cart)),
+                total: finalTotal
+            });
+            saveOrdersToStorage();
+
+            // Đóng giỏ hàng
+            toggleCart(false);
+
+            // Reset giỏ hàng & mã giảm giá
+            cart = [];
+            appliedPromo = null;
+            document.getElementById('promoInput').value = '';
+            document.getElementById('promoMessage').classList.add('hidden');
+            updateCartUI();
+
+            // Hiển thị modal chúc mừng
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('successModalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 20);
+        }
+
+        function openOrderHistoryModal() {
+            const modal = document.getElementById('orderHistoryModal');
+            const listEl = document.getElementById('orderHistoryList');
+
+            const userOrders = currentUser 
+                ? orderHistory.filter(o => o.user === currentUser.username)
+                : orderHistory;
+
+            if (userOrders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="text-5xl mb-2">🧋</div>
+                        <p class="font-bold text-sm text-pastel-choco">Bạn chưa có đơn hàng nào hết nè!</p>
+                        <p class="text-xs text-pastel-chocoLight mt-1">Đặt thử một ly trà sữa ngon lành ngay nhé~</p>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = userOrders.map(order => `
+                    <div class="p-4 rounded-2xl bg-pastel-cream border border-pastel-pink/60">
+                        <div class="flex items-center justify-between border-b border-dashed border-pastel-pink pb-2 mb-2">
+                            <span class="font-display font-black text-sm text-pastel-pinkDeep">${order.code}</span>
+                            <span class="text-[11px] font-bold text-pastel-chocoLight">${order.date}</span>
+                        </div>
+                        <div class="space-y-1 text-xs font-semibold text-pastel-choco">
+                            ${order.items.map(i => `
+                                <div class="flex justify-between">
+                                    <span>${i.emoji} ${i.name} x${i.qty}</span>
+                                    <span>${formatVND(i.price * i.qty)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="mt-2 pt-2 border-t border-pastel-pink/40 flex justify-between items-center">
+                            <span class="text-xs font-bold text-emerald-600">✅ Đã xác nhận</span>
+                            <span class="font-display font-black text-sm text-pastel-choco">Tổng: ${formatVND(order.total)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderHistoryModal() {
+            document.getElementById('orderHistoryModal').classList.add('hidden');
+            document.getElementById('orderHistoryModal').classList.remove('flex');
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('successModalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        // ==========================================
+        // TOAST THÔNG BÁO NHANH KHI THÊM MÓN
+        // ==========================================
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'bg-pastel-choco text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transform translate-y-4 opacity-0 transition-all duration-300';
+            toast.innerHTML = `<span>${message}</span>`;
+            
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        // ==========================================
+        // KHỞI TẠO TRANG WEB
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+            renderCategories();
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
